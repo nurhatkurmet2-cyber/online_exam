@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Exam — Портал онлайн-тестирования</title>
+  <link rel="stylesheet" href="exam.css" />
+</head>
+<body>
+
+  <!-- ==================== ЭКРАН 1: ДАШБОРД ==================== -->
+  <div id="screen-dashboard" class="layout-dashboard">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <div class="brand-title">AURELIA</div>
+            <div class="brand-sub">Exam Portal</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" onclick="switchScreen('dashboard')">📊 Дашборд</button>
+          <button class="nav-item" onclick="startExam()">✍️ Начать тест</button>
+          <button class="nav-item" onclick="switchScreen('results')">🏆 Результаты</button>
+          <div class="nav-divider">Обучение</div>
+          <button class="nav-item">📚 Материалы</button>
+          <button class="nav-item">⚙️ Настройки</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-note">
+        <strong>Академический режим</strong>
+        <p>Кремовая палитра снижает нагрузку на зрение при долгой подготовке.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Портал онлайн-экзаменов</h1>
+          <p class="subtitle">Добро пожаловать, Арьян • 2 курс, Компьютерные науки</p>
+        </div>
+        <div class="topbar-right">
+          <input type="text" class="search-input" placeholder="Поиск по тестам..." />
+          <div class="avatar">AS</div>
+        </div>
+      </header>
+
+      <!-- Компактный баннер-призыв -->
+      <section class="hero-banner">
+        <div>
+          <span class="badge-gold">Доступен промежуточный экзамен</span>
+          <h2>Алгоритмы и структуры данных (CS204)</h2>
+          <p>5 контрольных вопросов • Время: 15 минут • Начисление баллов со штрафом за ошибку.</p>
+        </div>
+        <button class="btn btn-gold" onclick="startExam()">Начать экзамен →</button>
+      </section>
+
+      <!-- Карточки статистики -->
+      <section class="stats-grid">
+                <div class="card stat-card">
+          <span class="stat-label">Пройдено тестов</span>
+          <strong id="dash-total-tests" class="stat-value">12</strong>
+          <span class="stat-trend positive">↑ +2 за неделю</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Средний балл</span>
+          <strong id="dash-avg-score" class="stat-value text-gold">85%</strong>
+          <span class="stat-trend positive">↑ +5% к прошлому месяцу</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Зачтено экзаменов</span>
+          <strong id="dash-passed-tests" class="stat-value">8 / 12</strong>
+          <span class="stat-trend">Порог сдачи: 60%</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Всего баллов</span>
+          <strong class="stat-value">320</strong>
+          <span class="stat-trend text-gold">Топ-10% потока</span>
+        </div>
+      </section>
+
+      <!-- Нижний блок: Успеваемость и Ближайшие тесты -->
+      <section class="bottom-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Успеваемость по дисциплинам</h3>
+            <span class="subtitle">Текущий семестр</span>
+          </div>
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-top"><span>Структуры данных</span><strong class="text-gold">85%</strong></div>
+              <div class="progress-track"><div class="progress-fill gold" style="width: 85%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-top"><span>Базы данных (SQL)</span><strong>78%</strong></div>
+              <div class="progress-track"><div class="progress-fill brown" style="width: 78%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-top"><span>Операционные системы</span><strong class="text-gold">92%</strong></div>
+              <div class="progress-track"><div class="progress-fill gold" style="width: 92%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Ближайшие тесты</h3>
+          </div>
+          <div class="upcoming-list">
+            <div class="upcoming-item">
+              <div>
+                <strong>Структуры данных</strong>
+                <span>Доступен сейчас</span>
+              </div>
+              <button class="btn btn-dark btn-sm" onclick="startExam()">Открыть</button>
+            </div>
+            <div class="upcoming-item muted">
+              <div>
+                <strong>Архитектура ЭВМ</strong>
+                <span>28 декабря • 14:00</span>
+              </div>
+              <span class="tag">Скоро</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== ЭКРАН 2: СДАЧА ТЕСТА (FOCUS MODE) ==================== -->
+  <div id="screen-exam" class="layout-exam hidden">
+    <header class="exam-header">
+      <div class="exam-header-inner">
+        <button class="btn btn-outline btn-sm" onclick="switchScreen('dashboard')">← Выйти</button>
+        <div class="exam-title">
+          <strong>Алгоритмы и структуры данных — Экзамен</strong>
+          <span>Курс: CS204 • Макс. балл: 10.0</span>
+        </div>
+        <div class="exam-progress-box">
+          <div class="progress-top">
+            <span id="exam-progress-text">Вопрос 1 из 5</span>
+            <strong id="exam-progress-pct">20%</strong>
+          </div>
+          <div class="progress-track"><div id="exam-progress-bar" class="progress-fill gold" style="width: 20%"></div></div>
+        </div>
+        <div class="timer-box">
+          ⏱ Осталось: <strong id="exam-timer">15:00</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="exam-body">
+      <!-- Карточка вопроса -->
+      <div class="card question-card">
+        <div class="question-meta">
+          <span id="q-badge" class="badge-cream">Вопрос 1</span>
+          <span class="subtitle">Баллы: +2.0 &nbsp;|&nbsp; Штраф: -0.5</span>
+        </div>
+
+        <h2 id="q-text" class="question-text">Текст вопроса...</h2>
+
+        <div id="q-options" class="options-list"></div>
+
+        <div class="question-actions">
+          <div class="actions-left">
+            <button id="btn-review" class="btn btn-outline" onclick="toggleMarkReview()">⚑ На проверку</button>
+            <button class="btn btn-ghost" onclick="clearAnswer()">Очистить</button>
+          </div>
+          <div class="actions-right">
+            <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">← Назад</button>
+            <button id="btn-next" class="btn btn-dark" onclick="nextQuestion()">Сохранить и далее →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Палитра вопросов -->
+      <aside class="card palette-card">
+        <h3>Навигация по вопросам</h3>
+        <p class="subtitle">Всего 5 вопросов</p>
+
+        <div id="question-palette" class="palette-grid"></div>
+
+        <div class="palette-legend">
+          <div><span class="dot green"></span> Отвечен</div>
+          <div><span class="dot gold"></span> На проверку</div>
+          <div><span class="dot dark"></span> Текущий</div>
+          <div><span class="dot empty"></span> Не пройден</div>
+        </div>
+
+        <button class="btn btn-gold w-full" onclick="submitExam()">✓ Завершить и сдать тест</button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 3: РЕЗУЛЬТАТЫ ==================== -->
+  <div id="screen-results" class="layout-results hidden">
+    <div class="results-container">
+      <div class="card results-header">
+        <div>
+          <div class="results-title-row">
+            <h2>Алгоритмы и структуры данных — Итоги</h2>
+            <span id="res-status-badge" class="status-badge">СДАНО</span>
+          </div>
+          <p class="subtitle">Курс: CS204 • Попытка завершена только что</p>
+        </div>
+        <div class="actions-right">
+          <button class="btn btn-outline" onclick="switchScreen('dashboard')">На дашборд</button>
+          <button class="btn btn-dark" onclick="startExam()">Пересдать тест</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Итоговый балл</span>
+          <strong id="res-score" class="stat-value text-gold">0 / 10</strong>
+          <span id="res-accuracy" class="stat-trend">0% точности</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Верные ответы</span>
+          <strong id="res-correct" class="stat-value text-green">0 / 5</strong>
+          <span class="stat-trend">+2.0 балла за ответ</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Ошибки</span>
+          <strong id="res-wrong" class="stat-value text-red">0 / 5</strong>
+          <span class="stat-trend">-0.5 балла штраф</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Без ответа</span>
+          <strong id="res-skipped" class="stat-value">0 / 5</strong>
+          <span class="stat-trend">0.0 баллов</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Ключи ответов и пояснения</h3>
+            <span class="subtitle">Проверьте свои ответы и изучите разбор</span>
+          </div>
+          <div class="filter-tabs">
+            <button class="btn btn-dark btn-sm" onclick="renderResultsList('all')">Все</button>
+            <button class="btn btn-outline btn-sm" onclick="renderResultsList('correct')">Верные</button>
+            <button class="btn btn-outline btn-sm" onclick="renderResultsList('wrong')">Ошибки</button>
+          </div>
+        </div>
+        <div id="res-list" class="results-list"></div>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-icon" id="modal-icon">⚠️</div>
+      <h3 id="modal-title">Завершить экзамен?</h3>
+      <p id="modal-desc" class="subtitle">Убедитесь, что вы проверили все ответы.</p>
+      <div id="modal-stats" class="modal-stats hidden"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Отмена</button>
+        <button id="modal-confirm-btn" class="btn btn-gold">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
